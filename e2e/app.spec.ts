@@ -1,43 +1,88 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 
-test('homepage loads with title', async ({ page }) => {
+// The same tests run against all four apps. They check what is on the page and
+// not only the address, because an app can build and route but render nothing.
+
+const card = (page: Page, name: string) =>
+  page.locator('.card').filter({ has: page.getByText(name, { exact: true }) });
+
+const uniqueName = (label: string) =>
+  `${label} ${test.info().project.name} ${Date.now()}`;
+
+async function addProduct(page: Page, name: string) {
+  await page.getByRole('button', { name: 'add' }).click();
+  await page.locator('input[name="name"]').fill(name);
+  await page.locator('input[name="description"]').fill('Bag of 12');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(card(page, name)).toBeVisible();
+}
+
+test('home page shows its content', async ({ page }) => {
   await page.goto('/');
-  const title = await page.title();
-  expect(title.length).toBeGreaterThan(0);
+  await expect(page).toHaveTitle(/.+/);
+  await expect(page.getByRole('heading', { name: 'Shop at Home' })).toBeVisible();
 });
 
-test('navigation menu is visible', async ({ page }) => {
+test('menu opens My List and My Discounts', async ({ page }) => {
   await page.goto('/');
-  // All apps have a nav with Home, My List, My Discounts links
-  const nav = page.locator('nav, [role="navigation"]').first();
-  await expect(nav).toBeVisible({ timeout: 10_000 });
-});
+  const menu = page.locator('nav.menu');
 
-test('can navigate to My List page', async ({ page }) => {
-  await page.goto('/');
-  const nav = page.locator('nav, [role="navigation"]');
-  const link = nav.getByRole('link', { name: /my list/i }).first();
-  await expect(link).toBeVisible({ timeout: 10_000 });
-  await link.click();
+  await menu.getByRole('link', { name: 'My List' }).click();
   await expect(page).toHaveURL(/products/);
-});
+  await expect(page.getByRole('heading', { name: 'My List' })).toBeVisible();
+  await expect(page.locator('.card').first()).toBeVisible();
 
-test('can navigate to My Discounts page', async ({ page }) => {
-  await page.goto('/');
-  const nav = page.locator('nav, [role="navigation"]');
-  const link = nav.getByRole('link', { name: /my discounts/i }).first();
-  await expect(link).toBeVisible({ timeout: 10_000 });
-  await link.click();
+  await menu.getByRole('link', { name: 'My Discounts' }).click();
   await expect(page).toHaveURL(/discounts/);
+  await expect(page.getByRole('heading', { name: 'My Discounts' })).toBeVisible();
+  await expect(page.getByText('contoso30')).toBeVisible();
 });
 
-test('My List page loads', async ({ page }) => {
+test('pages open from their own address', async ({ page }) => {
   await page.goto('/products');
-  await expect(page).toHaveURL(/products/);
-  // Page loads — heading may or may not be visible depending on auth/API availability
-  const heading = page.getByRole('heading', { name: /my list/i });
-  const hasHeading = await heading.isVisible().catch(() => false);
-  if (hasHeading) {
-    await expect(heading).toBeVisible();
-  }
+  await expect(page.locator('.card').first()).toBeVisible();
+  await page.goto('/discounts');
+  await expect(page.getByText('contoso30')).toBeVisible();
+});
+
+test('unknown address shows the not found page', async ({ page }) => {
+  await page.goto('/nope');
+  await expect(page.getByText("These aren't the bits you're looking for")).toBeVisible();
+});
+
+test('can add, edit and delete an item', async ({ page }) => {
+  const name = uniqueName('Kiwis');
+  const newName = uniqueName('Limes');
+  await page.goto('/products');
+  await addProduct(page, name);
+
+  await card(page, name).getByRole('button', { name: 'Edit' }).click();
+  await page.locator('input[name="name"]').fill(newName);
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(card(page, newName)).toBeVisible();
+  await expect(card(page, name)).toHaveCount(0);
+
+  await card(page, newName).getByRole('button', { name: 'Delete' }).click();
+  await page.getByRole('button', { name: 'Yes' }).click();
+  await expect(card(page, newName)).toHaveCount(0);
+
+  // The API has the change too, not only the page.
+  await page.reload();
+  await expect(page.locator('.card').first()).toBeVisible();
+  await expect(card(page, newName)).toHaveCount(0);
+});
+
+test('canceling keeps the list as it was', async ({ page }) => {
+  const name = uniqueName('Pears');
+  await page.goto('/products');
+  await addProduct(page, name);
+
+  await card(page, name).getByRole('button', { name: 'Edit' }).click();
+  await page.locator('input[name="name"]').fill('Changed');
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  await expect(card(page, name)).toBeVisible();
+
+  await card(page, name).getByRole('button', { name: 'Delete' }).click();
+  await page.getByRole('button', { name: 'No', exact: true }).click();
+  await expect(card(page, name)).toBeVisible();
 });
