@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { findOverflow } from './overflow';
 
 // Only for the GitHub Pages build: addresses, reloads and the switch bar.
 
@@ -158,4 +159,42 @@ test.describe('all four together', () => {
     await page.getByRole('link', { name: 'All four together' }).click();
     await expect(page).toHaveURL(/\/shopathome\/all\/$/);
   });
+
+  for (const [width, height] of [[1024, 768], [1504, 778], [1920, 1080]]) {
+    test(`every page fits its frame at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      const here = frame(page, title());
+      const body = here.locator('body');
+      const menu = (name: string) => here.locator('.menu').getByText(name).click();
+      expect(await findOverflow(body)).toEqual([]);
+
+      await menu('Home');
+      await expect(here.getByRole('heading', { name: 'Shop at Home' })).toBeVisible();
+      expect(await findOverflow(body)).toEqual([]);
+
+      await menu('My Discounts');
+      await expect(here.getByText('Northwind-Mart')).toBeVisible();
+      expect(await findOverflow(body)).toEqual([]);
+
+      await menu('My List');
+      await here.locator('.edit-item').first().click();
+      await expect(here.getByRole('button', { name: 'Save' })).toBeInViewport({ ratio: 0.99 });
+      expect(await findOverflow(body)).toEqual([]);
+
+      await here.getByRole('button', { name: 'Cancel' }).click();
+      await here.locator('.delete-item').first().click();
+      await expect(here.locator('.modal-yes')).toBeInViewport({ ratio: 0.99 });
+      expect(await findOverflow(body)).toEqual([]);
+    });
+  }
+});
+
+test('start page fits a phone, and the picture loads', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/shopathome/');
+  expect(await findOverflow(page.locator('body'))).toEqual([]);
+  const widths = await page.locator('img').evaluateAll((images) =>
+    images.map((image) => (image as HTMLImageElement).naturalWidth),
+  );
+  expect(widths.every((width) => width > 0)).toBe(true);
 });

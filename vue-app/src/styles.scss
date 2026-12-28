@@ -56,6 +56,10 @@ $hover-gray: #eee;
   }
 }
 
+.section.columns {
+  margin-left: 0;
+  margin-right: 0;
+}
 .column.is-2 {
   min-width: 130px;
   margin-right: 1em;
@@ -146,6 +150,10 @@ header {
       border-right: 3px solid $primary-light;
       border-left: 3px solid $primary-light;
     }
+  }
+  .navbar-item:first-child {
+    justify-content: center;
+    width: 3.5rem;
   }
   .fab {
     font-size: 24px;
@@ -241,6 +249,9 @@ p.card-header-title {
   }
 }
 
+.modal-card-foot {
+  gap: 0.5rem;
+}
 .modal-card-foot button {
   display: inline-block;
   width: 80px;

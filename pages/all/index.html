@@ -39,19 +39,19 @@
     <main>
       <section style="--brand: #b52e31">
         <div class="top"><h2>Angular</h2><a href="__SITE_BASE__angular/products">Open Angular alone</a></div>
-        <div class="view"><iframe class="demo-frame" title="Angular app" src="__SITE_BASE__angular/products"></iframe></div>
+        <div class="view"><iframe class="demo-frame" title="Angular app" src="__SITE_BASE__angular/products?v=__VERSION__"></iframe></div>
       </section>
       <section style="--brand: #00b3e6">
         <div class="top"><h2>React</h2><a href="__SITE_BASE__react/products">Open React alone</a></div>
-        <div class="view"><iframe class="demo-frame" title="React app" src="__SITE_BASE__react/products"></iframe></div>
+        <div class="view"><iframe class="demo-frame" title="React app" src="__SITE_BASE__react/products?v=__VERSION__"></iframe></div>
       </section>
       <section style="--brand: #ff3e00">
         <div class="top"><h2>Svelte</h2><a href="__SITE_BASE__svelte/products">Open Svelte alone</a></div>
-        <div class="view"><iframe class="demo-frame" title="Svelte app" src="__SITE_BASE__svelte/products"></iframe></div>
+        <div class="view"><iframe class="demo-frame" title="Svelte app" src="__SITE_BASE__svelte/products?v=__VERSION__"></iframe></div>
       </section>
       <section style="--brand: #42b883">
         <div class="top"><h2>Vue</h2><a href="__SITE_BASE__vue/products">Open Vue alone</a></div>
-        <div class="view"><iframe class="demo-frame" title="Vue app" src="__SITE_BASE__vue/products"></iframe></div>
+        <div class="view"><iframe class="demo-frame" title="Vue app" src="__SITE_BASE__vue/products?v=__VERSION__"></iframe></div>
       </section>
     </main>
     <script>
@@ -59,7 +59,8 @@
       // little to keep that layout, except on phones, where it would be too small.
       const fit = new ResizeObserver((entries) => {
         for (const { target, contentRect } of entries) {
-          const scale = contentRect.width < 430 ? 1 : Math.min(1, contentRect.width / 800);
+          const wide = contentRect.width < 600 ? 800 : 880;
+          const scale = contentRect.width < 430 ? 1 : Math.min(1, contentRect.width / wide);
           const { style } = target.firstElementChild;
           style.width = style.height = `${100 / scale}%`;
           style.transform = `scale(${scale})`;
