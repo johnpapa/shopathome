@@ -36,7 +36,12 @@ const addProduct = (product) => {
 const updateProduct = (product) => {
   const index = data.products.findIndex((v) => v.id === product.id);
   console.log(product);
-  data.products.splice(index, 1, product);
+  if (index === -1) {
+    // Someone else deleted it. Put it back, and leave the other items alone.
+    data.products.push(product);
+  } else {
+    data.products.splice(index, 1, product);
+  }
   return product;
 };
 

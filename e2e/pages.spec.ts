@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 
 // Only for the GitHub Pages build: addresses, reloads and the switch bar.
 
@@ -57,4 +57,105 @@ test('damaged saved data falls back to the sample list', async ({ page }) => {
   await page.evaluate(() => sessionStorage.setItem('shopathome:products', '{oops'));
   await page.goto('./products');
   await expect(page.getByText('Strawberries', { exact: true })).toBeVisible();
+});
+
+test.describe('all four together', () => {
+  const names = ['Angular', 'React', 'Svelte', 'Vue'];
+  const frame = (page: Page, name: string) => page.frameLocator(`iframe[title="${name} app"]`);
+  const item = (page: Page, name: string, text: string) =>
+    frame(page, name).locator('.card').getByText(text, { exact: true });
+  const others = () => names.filter((name) => name !== title());
+
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/shopathome/');
+    await page.getByRole('link', { name: 'See all four together' }).click();
+    for (const name of names) await expect(item(page, name, 'Apples')).toBeVisible();
+  });
+
+  test('a change here shows in the other three', async ({ page }) => {
+    const here = frame(page, title());
+    await here.getByRole('button', { name: 'add' }).click();
+    await here.locator('input[name="name"]').fill('Mangoes');
+    await here.getByRole('button', { name: 'Save' }).click();
+    for (const name of names) await expect(item(page, name, 'Mangoes')).toBeVisible();
+
+    const card = here.locator('.card', { hasText: 'Apples' });
+    await card.locator('.delete-item').click();
+    await here.locator('.modal-yes').click();
+    for (const name of names) await expect(item(page, name, 'Apples')).toHaveCount(0);
+  });
+
+  test('a change elsewhere waits for an open form', async ({ page }) => {
+    const here = frame(page, title());
+    await here.locator('.card', { hasText: 'Sliced bread' }).locator('.edit-item').click();
+    await here.locator('input[name="name"]').fill('Half typed');
+
+    const other = frame(page, others()[0]);
+    await other.locator('.card', { hasText: 'Apples' }).locator('.delete-item').click();
+    await other.locator('.modal-yes').click();
+    await expect(item(page, others()[1], 'Apples')).toHaveCount(0);
+    await page.waitForTimeout(700);
+    await expect(here.locator('input[name="name"]')).toHaveValue('Half typed');
+
+    await here.getByRole('button', { name: 'Cancel' }).click();
+    await expect(item(page, title(), 'Apples')).toHaveCount(0);
+    await expect(item(page, title(), 'Strawberries')).toBeVisible();
+  });
+
+  test('a change elsewhere waits for an open delete question', async ({ page }) => {
+    const here = frame(page, title());
+    await here.locator('.card', { hasText: 'Sliced bread' }).locator('.delete-item').click();
+
+    const other = frame(page, others()[0]);
+    await other.locator('.card', { hasText: 'Apples' }).locator('.delete-item').click();
+    await other.locator('.modal-yes').click();
+    await expect(item(page, others()[1], 'Apples')).toHaveCount(0);
+    await page.waitForTimeout(700);
+    await here.locator('.modal-yes').click();
+    for (const name of names) {
+      await expect(item(page, name, 'Sliced bread')).toHaveCount(0);
+      await expect(item(page, name, 'Apples')).toHaveCount(0);
+      await expect(item(page, name, 'Strawberries')).toBeVisible();
+    }
+  });
+
+  test('saving an item that was deleted elsewhere keeps the rest', async ({ page }) => {
+    const here = frame(page, title());
+    await here.locator('.card', { hasText: 'Strawberries' }).locator('.edit-item').click();
+    await here.locator('input[name="name"]').fill('Blueberries');
+
+    const other = frame(page, others()[0]);
+    await other.locator('.card', { hasText: 'Strawberries' }).locator('.delete-item').click();
+    await other.locator('.modal-yes').click();
+    await expect(item(page, others()[1], 'Strawberries')).toHaveCount(0);
+    await here.getByRole('button', { name: 'Save' }).click();
+    for (const name of names) {
+      await expect(item(page, name, 'Blueberries')).toBeVisible();
+      await expect(item(page, name, 'Apples')).toBeVisible();
+      await expect(item(page, name, 'Sliced bread')).toBeVisible();
+    }
+  });
+
+  test('Back leaves the page after changes from another app', async ({ page }) => {
+    const before = await page.evaluate(() => history.length);
+    const other = frame(page, others()[0]);
+    await other.locator('.card', { hasText: 'Apples' }).locator('.delete-item').click();
+    await other.locator('.modal-yes').click();
+    await expect(item(page, title(), 'Apples')).toHaveCount(0);
+    // React adds a step for its own delete. The other apps must not add any.
+    expect(await page.evaluate(() => history.length)).toBeLessThanOrEqual(before + 1);
+  });
+
+  test('each app moves on its own and opens alone', async ({ page }) => {
+    const here = frame(page, title());
+    await here.getByRole('link', { name: 'My Discounts' }).first().click();
+    await expect(here.getByRole('heading', { name: 'My Discounts' })).toBeVisible();
+    await expect(frame(page, others()[0]).getByRole('heading', { name: 'My List' })).toBeVisible();
+    await expect(here.locator('.demo-bar')).toHaveCount(0);
+
+    await page.getByRole('link', { name: `Open ${title()} alone` }).click();
+    await expect(page).toHaveURL(new RegExp(`/shopathome/${app()}/products$`));
+    await page.getByRole('link', { name: 'All four together' }).click();
+    await expect(page).toHaveURL(/\/shopathome\/all\/$/);
+  });
 });

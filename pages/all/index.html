@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>All four apps - Shop at Home</title>
+    <meta name="description" content="The Angular, React, Svelte and Vue versions of Shop at Home, side by side." />
+    <style>
+      :root { color-scheme: light dark; --bg: #fff; --text: #222; --soft: #595959; --card: #f7f7f7; --line: #ccc; }
+      @media (prefers-color-scheme: dark) {
+        :root { --bg: #1b1b1b; --text: #f2f2f2; --soft: #b8b8b8; --card: #262626; --line: #444; }
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; min-height: 100dvh; padding: 12px; display: flex; flex-direction: column; gap: 12px;
+        background: var(--bg); color: var(--text); font: 16px/1.4 system-ui, sans-serif; }
+      a { color: inherit; }
+      header { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: baseline; }
+      h1 { font-size: 1.375rem; margin: 0; }
+      header p { margin: 0; color: var(--soft); flex: 1 1 20rem; }
+      main { flex: 1; display: grid; gap: 12px; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(320px, 1fr); }
+      section { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line);
+        border-top: 5px solid var(--brand); border-radius: 6px; overflow: hidden; background: var(--card); }
+      .top { display: flex; justify-content: space-between; align-items: baseline; padding: 5px 12px; }
+      h2 { font-size: 1rem; margin: 0; }
+      .top a { font-size: 0.875rem; }
+      .view { flex: 1; position: relative; overflow: hidden; }
+      iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; background: #fff; transform-origin: 0 0; }
+      @media (max-width: 899px) {
+        main { grid-template-columns: 1fr; grid-auto-rows: 75vh; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Shop at Home, all four</h1>
+      <p>Change the list in one app and watch the others.</p>
+      <a href="__SITE_BASE__">All demos</a>
+    </header>
+    <main>
+      <section style="--brand: #b52e31">
+        <div class="top"><h2>Angular</h2><a href="__SITE_BASE__angular/products">Open Angular alone</a></div>
+        <div class="view"><iframe class="demo-frame" title="Angular app" src="__SITE_BASE__angular/products"></iframe></div>
+      </section>
+      <section style="--brand: #00b3e6">
+        <div class="top"><h2>React</h2><a href="__SITE_BASE__react/products">Open React alone</a></div>
+        <div class="view"><iframe class="demo-frame" title="React app" src="__SITE_BASE__react/products"></iframe></div>
+      </section>
+      <section style="--brand: #ff3e00">
+        <div class="top"><h2>Svelte</h2><a href="__SITE_BASE__svelte/products">Open Svelte alone</a></div>
+        <div class="view"><iframe class="demo-frame" title="Svelte app" src="__SITE_BASE__svelte/products"></iframe></div>
+      </section>
+      <section style="--brand: #42b883">
+        <div class="top"><h2>Vue</h2><a href="__SITE_BASE__vue/products">Open Vue alone</a></div>
+        <div class="view"><iframe class="demo-frame" title="Vue app" src="__SITE_BASE__vue/products"></iframe></div>
+      </section>
+    </main>
+    <script>
+      // The apps put their menu beside the list from 769px up. Shrink each app a
+      // little to keep that layout, except on phones, where it would be too small.
+      const fit = new ResizeObserver((entries) => {
+        for (const { target, contentRect } of entries) {
+          const scale = contentRect.width < 430 ? 1 : Math.min(1, contentRect.width / 800);
+          const { style } = target.firstElementChild;
+          style.width = style.height = `${100 / scale}%`;
+          style.transform = `scale(${scale})`;
+        }
+      });
+      for (const view of document.querySelectorAll('.view')) fit.observe(view);
+    </script>
+  </body>
+</html>

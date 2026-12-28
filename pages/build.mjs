@@ -56,7 +56,8 @@ await Promise.all(
   }),
 );
 
-for (const file of ['index.html', '404.html']) {
+await mkdir(`${dist}/all`);
+for (const file of ['index.html', '404.html', 'all/index.html']) {
   const html = await readFile(`${root}pages/${file}`, 'utf8');
   await writeFile(`${dist}/${file}`, html.replaceAll('__SITE_BASE__', site));
 }
