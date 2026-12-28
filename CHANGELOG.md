@@ -14,10 +14,11 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
-- **Angular 18 → 21** — standalone components, new control flow (`@if`/`@for`), TypeScript 5.9, NgRx updated
+- **Angular 18 → 22** — standalone components, new control flow (`@if`/`@for`), TypeScript 6, NgRx 22. Needs Node.js 22.22.3 or later
 - **React 17 → 19** — `createRoot` API, CRA replaced with Vite, functional components, Redux v5, React Router v7
 - **Svelte 4 → 5** — runes (`$state`, `$derived`, `$props`), new event handlers (`onclick`), Vite 8, TypeScript 6
-- **Vue 3.0 → 3.5** — Vuex replaced with Pinia, Vue Router 5, updated Composition API
+- **Vue 3.0 → 3.5** — Vuex replaced with Pinia 4, Vue Router 5, Sass 2, updated Composition API
+- **Bulma 0.9 → 1** — in all four apps, kept on its light colors
 - **Fastify 4 → 5** — updated plugin registration, `@fastify/cors` and `@fastify/helmet` updated
 - **Azure Functions API** — migrated from v3 folder-based model to v4 programmatic model (`app.http()`)
 - **Default branch** renamed from `master` to `main`
@@ -36,3 +37,4 @@ All notable changes to this project will be documented in this file.
 
 - **Azure deploy workflows** — the sites they deployed to are gone
 - **Azure live demo links** — the sites are down
+- **Unused packages** — Karma and Jasmine in Angular (there were no unit tests), Font Awesome packages in React, Svelte and Vue (icons load from the web), and `helmet` in the Fastify API

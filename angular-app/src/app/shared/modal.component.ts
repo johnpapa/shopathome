@@ -1,8 +1,15 @@
-import { Component, EventEmitter, OnInit, Input, Output } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  OnInit,
+  Input,
+  Output,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 
 @Component({
-    selector: 'app-modal',
-    template: `
+  selector: 'app-modal',
+  template: `
     <div class="modal" [ngClass]="{ 'is-active': this.isOpen }">
       <div class="modal-background"></div>
       <div class="modal-card">
@@ -10,16 +17,19 @@ import { Component, EventEmitter, OnInit, Input, Output } from '@angular/core';
           <p class="modal-card-title">Confirm</p>
         </header>
         <section class="modal-card-body">
-          {{message}}
+          {{ message }}
         </section>
         <footer class="modal-card-foot">
           <button class="button modal-no" (click)="onNo()">No</button>
-          <button class="button is-primary modal-yes" (click)="onYes()">Yes</button>
+          <button class="button is-primary modal-yes" (click)="onYes()">
+            Yes
+          </button>
         </footer>
       </div>
     </div>
   `,
-    standalone: false
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class ModalComponent implements OnInit {
   @Input() message;
@@ -31,9 +41,9 @@ export class ModalComponent implements OnInit {
 
   onNo = () => {
     this.handleNo.emit();
-  }
+  };
 
   onYes = () => {
     this.handleYes.emit();
-  }
+  };
 }

@@ -6,7 +6,7 @@ Shop at Home allows customers to securely add, edit, view, and remove items such
 
 This repository contains apps that can be used as a starting point for some MS Learn Modules. Because everyone has their own preference for JavaScript frameworks, you can choose which one best suits your needs.
 
-- The frontend is built using 4 JavaScript frameworks (**Angular 21**, **React 19**, **Svelte 5**, **Vue 3.5**) and can be deployed to **Azure Static Web Apps**
+- The frontend is built using 4 JavaScript frameworks (**Angular 22**, **React 19**, **Svelte 5**, **Vue 3.5**) and can be deployed to **Azure Static Web Apps**
 - The sample contains 2 APIs you can choose from: **Azure Functions** (v4 programming model) and a **Fastify 5** server that can be deployed to **Azure Container Apps**
 
 ## Live demos
@@ -17,7 +17,7 @@ They run on GitHub Pages with sample data in your browser. There is no API or si
 
 ## Run Shop at Home locally
 
-You need [Node.js](https://nodejs.org/) 22.12 or later and Git. You don't need Azure.
+You need [Node.js](https://nodejs.org/) 22.22.3 or later and Git. You don't need Azure.
 
 ```bash
 git clone https://github.com/johnpapa/shopathome
@@ -68,7 +68,7 @@ See instructions to install, setup and run the application locally in the **READ
 
 | Folder                 | Description              |
 | ---------------------- | ------------------------ |
-| **angular-app**        | Angular 21 app           |
+| **angular-app**        | Angular 22 app           |
 | **react-app**          | React 19 app             |
 | **svelte-app**         | Svelte 5 app             |
 | **vue-app**            | Vue 3.5 app              |

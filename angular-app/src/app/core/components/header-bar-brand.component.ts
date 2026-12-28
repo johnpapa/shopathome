@@ -1,8 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-    selector: 'app-header-bar-brand',
-    template: `
+  selector: 'app-header-bar-brand',
+  template: `
     <div class="navbar-brand">
       <a
         class="navbar-item"
@@ -19,6 +19,7 @@ import { Component } from '@angular/core';
       </a>
     </div>
   `,
-    standalone: false
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class HeaderBarBrandComponent {}

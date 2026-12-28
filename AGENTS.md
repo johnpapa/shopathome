@@ -10,7 +10,7 @@ Shop at Home is a full-stack shopping list application that lets customers secur
 
 ```
 shopathome/
-├── angular-app/          # Angular 21 frontend (NgRx state management)
+├── angular-app/          # Angular 22 frontend (NgRx state management)
 │   ├── src/app/          # Components, services, routing, store
 │   └── package.json
 ├── react-app/            # React 19 frontend (Vite, Redux + Redux-Saga)
@@ -48,14 +48,14 @@ shopathome/
 
 | Layer | Technology | Version |
 |-------|-----------|---------|
-| **Angular frontend** | Angular, NgRx, TypeScript | Angular 21, TS ~5.9 |
+| **Angular frontend** | Angular, NgRx, TypeScript | Angular 22, TS ~6.0 |
 | **React frontend** | React, Redux, Redux-Saga, Vite, JavaScript | React 19 |
 | **Svelte frontend** | Svelte, TypeScript, Vite | Svelte 5, Vite 8 |
 | **Vue frontend** | Vue 3, Pinia, Vue Router, JavaScript | Vue 3.5 |
 | **Azure Functions API** | Azure Functions (Node.js) | v4 runtime |
 | **Fastify API** | Fastify, CORS, Helmet | Fastify 5 |
-| **CSS** | Bulma, SCSS, Font Awesome | Bulma 0.9 |
-| **Runtime** | Node.js | ≥ 20 |
+| **CSS** | Bulma, SCSS, Font Awesome | Bulma 1 |
+| **Runtime** | Node.js | ≥ 22.22.3 |
 | **Package manager** | npm | (lockfiles present per app) |
 | **Deployment** | Azure Static Web Apps, Azure Container Apps | — |
 | **Dev tools** | Prettier, ESLint, TSLint (Angular), SWA CLI | — |
@@ -68,7 +68,7 @@ Each frontend app and each API is an independent npm project. Install and run th
 
 ### Prerequisites
 
-- Node.js ≥ 20
+- Node.js ≥ 22.22.3 (Angular 22 needs it)
 - [Azure Functions Core Tools](https://docs.microsoft.com/azure/azure-functions/functions-run-local) (for the Azure Functions API)
 - [SWA CLI](https://www.npmjs.com/package/@azure/static-web-apps-cli) (for local integration)
 
@@ -143,7 +143,7 @@ Playwright starts the Fastify API on port 7071 and all four dev servers, so inst
 
 All four frontends implement the same UI and feature set. They share:
 
-- **Bulma CSS framework** with SCSS for styling
+- **Bulma CSS framework** with SCSS for styling. The apps only have light colors, so each `<html>` has `data-theme="light"`; without it Bulma turns dark with the computer
 - **Font Awesome** icons
 - **State management**: Angular uses NgRx, React uses Redux + Saga, Vue uses Pinia, Svelte uses a custom store
 - **Component structure**: Each app has reusable UI components (HeaderBar, NavBar, Modal, CardContent, ButtonFooter, etc.) and feature-specific views (Products, Discounts, Home)

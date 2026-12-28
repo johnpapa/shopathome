@@ -1,8 +1,15 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  Input,
+  Output,
+  EventEmitter,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 
 @Component({
-    selector: 'app-list-header',
-    template: `
+  selector: 'app-list-header',
+  template: `
     <div class="content-title-group">
       <a router-link="/">
         <h2 class="title">{{ title }}</h2>
@@ -12,7 +19,7 @@ import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
           class="button add-button"
           (click)="handleAdd()"
           aria-label="add"
-          >
+        >
           <i class="fas fa-plus" aria-hidden="true"></i>
         </button>
       }
@@ -20,12 +27,13 @@ import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
         class="button refresh-button"
         (click)="handleRefresh()"
         aria-label="refresh"
-        >
+      >
         <i class="fas fa-sync" aria-hidden="true"></i>
       </button>
     </div>
-    `,
-    standalone: false
+  `,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class ListHeaderComponent implements OnInit {
   @Input() title: string;

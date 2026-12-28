@@ -1,9 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UserInfo } from '../model';
 
 @Component({
-    selector: 'app-nav',
-    template: `
+  selector: 'app-nav',
+  template: `
     <nav class="menu">
       <p class="menu-label">Menu</p>
       <ul class="menu-list">
@@ -38,8 +38,9 @@ import { UserInfo } from '../model';
         <p>{{ userInfo?.identityProvider }}</p>
       </div>
     }
-    `,
-    standalone: false
+  `,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class NavComponent implements OnInit {
   providers = ['github', 'Microsoft Entra ID'];
