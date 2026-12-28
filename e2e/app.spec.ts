@@ -63,7 +63,10 @@ test('can add, edit and delete an item', async ({ page }) => {
   await expect(card(page, name)).toHaveCount(0);
 
   await card(page, newName).getByRole('button', { name: 'Delete' }).click();
+  // Some apps remove the card before the API answers, so wait for the answer.
+  const deleted = page.waitForResponse((r) => r.request().method() === 'DELETE');
   await page.getByRole('button', { name: 'Yes' }).click();
+  expect((await deleted).ok()).toBe(true);
   await expect(card(page, newName)).toHaveCount(0);
 
   // The API has the change too, not only the page.
