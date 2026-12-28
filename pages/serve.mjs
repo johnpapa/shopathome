@@ -15,6 +15,7 @@ const types = {
   '.png': 'image/png',
   '.ico': 'image/x-icon',
   '.svg': 'image/svg+xml',
+  '.webp': 'image/webp',
 };
 
 createServer(async (request, response) => {

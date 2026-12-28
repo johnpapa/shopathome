@@ -112,17 +112,31 @@ if (together) {
 }
 
 // Side by side, each app has a quarter of the page. Fit the whole list in it.
+// The apps' own styles load later, so these need the extra html[data-theme].
 const COMPACT = `
-  .section.columns { padding: 1rem; }
-  @media (min-width: 769px) {
-    .content-container .column.is-8 { width: 100%; }
-    ul.list { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    ul.list .card { height: 100%; margin: 0; display: flex; flex-direction: column; }
-    ul.list .card-footer { margin-top: auto; }
-    ul.list .card-footer-item { padding: 6px; }
-    ul.list .card-content { padding: 10px 12px; }
-    ul.list .card-content .name { font-size: 20px; }
-    ul.list .card-content .description { font-size: 15px; }
+  html[data-theme] body {
+    .section.columns { padding: 1rem; }
+    @media (min-width: 769px) {
+      .container.columns { margin: 0; max-width: none; }
+      .container.columns > .column.is-8 { padding: 0; width: 100%; }
+      .content-container .column.is-8 { width: 100%; }
+      ul.list { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      ul.list .card { height: 100%; margin: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+      app-card-content { display: flex; flex: 1; }
+      ul.list .card-content { flex: 1; padding: 10px 12px; }
+      ul.list .card-content .name { font-size: 20px; }
+      ul.list .card-content .description { font-size: 15px; }
+      ul.list .card-footer-item { padding: 6px; }
+      .discount-grid { grid-template-columns: auto minmax(0, 1fr); gap: 4px 0; font-size: 14px; }
+      .discount-grid .label { font-size: inherit; margin: 0; }
+      .edit-detail { margin: 0; }
+      .edit-detail .card-header-title { padding: 6px 16px; }
+      .edit-detail .card-content { padding: 10px 16px 14px; }
+      .edit-detail .content { display: grid; gap: 8px 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .edit-detail .field { margin: 0; }
+      .edit-detail .label { margin: 0 0 2px; }
+      .edit-detail .card-footer-item { padding: 8px; }
+    }
   }
 `;
 
