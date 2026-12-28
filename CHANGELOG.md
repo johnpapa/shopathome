@@ -7,7 +7,9 @@ All notable changes to this project will be documented in this file.
 ### Added
 
 - **AI-Ready configuration** — AGENTS.md, copilot-instructions.md, copilot-setup-steps.yml, issue templates, PR template, dependabot, and AI-Ready badge
-- **Playwright E2E tests** — shared test suite across all 4 frontend apps (coming soon)
+- **Playwright E2E tests** — one suite that runs against all 4 frontend apps, with accessibility and phone-size checks. Thanks to [@zynp-KC](https://github.com/zynp-KC) for the ideas in #310
+- **CI** — builds each app and runs the browser tests on every pull request
+- **`npm run install:all`** — installs every app and the Fastify API from the root
 
 ### Changed
 
@@ -18,4 +20,17 @@ All notable changes to this project will be documented in this file.
 - **Fastify 4 → 5** — updated plugin registration, `@fastify/cors` and `@fastify/helmet` updated
 - **Azure Functions API** — migrated from v3 folder-based model to v4 programmatic model (`app.http()`)
 - **Default branch** renamed from `master` to `main`
+- **Fastify API** — reads its port from `PORT`, and the `start-*-fastify` scripts run it on 7071 so it no longer collides with React
+- **Dependencies** — all minor and patch updates, and Dependabot now groups them into one pull request per app
 - **README** updated with current framework versions and fixed links
+
+### Fixed
+
+- **Svelte** — pages were blank after the Svelte 5 upgrade, the add button did nothing, and the login state never updated
+- **React, Svelte and Vue** — adding an item failed with the Fastify API, which answered 200 instead of 201
+- **Angular and React** — `start-*-fastify` scripts did not run
+
+### Removed
+
+- **Azure deploy workflows** — the sites they deployed to are gone
+- **Live demo links** — the sites are down

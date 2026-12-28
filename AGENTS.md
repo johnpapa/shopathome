@@ -4,24 +4,22 @@
 
 Shop at Home is a full-stack shopping list application that lets customers securely add, edit, view, and remove grocery and household items. The project is designed as a learning resource for Azure Static Web Apps and Azure Container Apps, providing **four frontend implementations** (Angular, React, Svelte, Vue) backed by **two API options** (Azure Functions and Fastify).
 
-Live demos: [angular.shopathome.dev](https://angular.shopathome.dev) · [react.shopathome.dev](https://react.shopathome.dev) · [svelte.shopathome.dev](https://svelte.shopathome.dev) · [vue.shopathome.dev](https://vue.shopathome.dev)
-
 ---
 
 ## Repository Structure
 
 ```
 shopathome/
-├── angular-app/          # Angular 18 frontend (NgRx state management)
+├── angular-app/          # Angular 21 frontend (NgRx state management)
 │   ├── src/app/          # Components, services, routing, store
 │   └── package.json
-├── react-app/            # React 17 frontend (Redux + Redux-Saga)
+├── react-app/            # React 19 frontend (Vite, Redux + Redux-Saga)
 │   ├── src/              # Components, store, product views
 │   └── package.json
-├── svelte-app/           # Svelte 4 frontend (Vite build, TypeScript)
+├── svelte-app/           # Svelte 5 frontend (Vite build, TypeScript)
 │   ├── src/              # Components, store, models
 │   └── package.json
-├── vue-app/              # Vue 3 frontend (Vuex state management)
+├── vue-app/              # Vue 3.5 frontend (Pinia state management)
 │   ├── src/              # Components, views, store, router
 │   └── package.json
 ├── api/                  # Azure Functions API (serverless)
@@ -31,13 +29,14 @@ shopathome/
 │   ├── products-delete/  # DELETE /api/products
 │   ├── discounts-get/    # GET /api/discounts
 │   └── shared/           # Shared data layer (in-memory)
-├── fastify-api-server/   # Fastify 4 API (containerized)
+├── fastify-api-server/   # Fastify 5 API (containerized)
 │   └── src/
 │       ├── server.js     # Server entry point (port 3000)
 │       ├── routes/       # Route handlers (products, discounts)
 │       └── shared/       # Shared data layer (in-memory)
+├── e2e/                  # Playwright tests, run against all four apps
 ├── .devcontainer/        # Dev container config (Svelte + API)
-├── .github/workflows/    # Azure Static Web Apps deploy workflows
+├── .github/workflows/    # Build and browser tests
 ├── CONTRIBUTING.md       # Contribution guidelines
 └── README.md             # Project overview and deployment guide
 ```
@@ -48,12 +47,12 @@ shopathome/
 
 | Layer | Technology | Version |
 |-------|-----------|---------|
-| **Angular frontend** | Angular, NgRx, TypeScript, Karma/Jasmine | Angular 18, TS ~5.4 |
-| **React frontend** | React, Redux, Redux-Saga, JavaScript | React 17 |
-| **Svelte frontend** | Svelte, TypeScript, Vite | Svelte 4, Vite 4 |
-| **Vue frontend** | Vue 3, Vuex, Vue Router, JavaScript | Vue 3 |
+| **Angular frontend** | Angular, NgRx, TypeScript | Angular 21, TS ~5.9 |
+| **React frontend** | React, Redux, Redux-Saga, Vite, JavaScript | React 19 |
+| **Svelte frontend** | Svelte, TypeScript, Vite | Svelte 5, Vite 8 |
+| **Vue frontend** | Vue 3, Pinia, Vue Router, JavaScript | Vue 3.5 |
 | **Azure Functions API** | Azure Functions (Node.js) | v4 runtime |
-| **Fastify API** | Fastify, CORS, Helmet | Fastify 4 |
+| **Fastify API** | Fastify, CORS, Helmet | Fastify 5 |
 | **CSS** | Bulma, SCSS, Font Awesome | Bulma 0.9 |
 | **Runtime** | Node.js | ≥ 20 |
 | **Package manager** | npm | (lockfiles present per app) |
@@ -103,7 +102,7 @@ npm run start-svelte-fastify
 
 ```bash
 cd angular-app && npm run build     # ng build --configuration production
-cd react-app && npm run build       # react-scripts build
+cd react-app && npm run build       # vite build
 cd svelte-app && npm run build      # vite build
 cd vue-app && npm run build         # vue-cli-service build
 ```
@@ -124,19 +123,16 @@ cd api && npm start                 # func start (port 7071)
 
 ## Testing
 
-| App | Test Runner | Command |
-|-----|-------------|---------|
-| angular-app | Karma + Jasmine | `cd angular-app && npm test` |
-| react-app | Jest (via react-scripts) | `cd react-app && npm test` |
-| svelte-app | No test setup | — |
-| vue-app | No test setup | — |
-| api | No test setup | — |
-| fastify-api-server | No test setup | — |
+One Playwright suite in `e2e/` runs against all four apps:
 
-When adding new features, add tests to the Angular and React apps at minimum. Follow existing patterns:
+```bash
+npm run install:all          # once, from the repo root
+npx playwright install chromium
+npm run test:e2e             # all four apps
+npm run test:e2e:svelte      # one app
+```
 
-- **Angular**: Test files use `*.spec.ts` alongside components in `src/app/`.
-- **React**: Test files use `*.test.js` alongside components in `src/`.
+Playwright starts the Fastify API on port 7071 and all four dev servers, so install every app first. Tests check what is on the page and not only the address: an app can build and route but render nothing. When you add a feature, add it to all four apps and add a test in `e2e/`. There are no unit tests.
 
 ---
 
@@ -148,7 +144,7 @@ All four frontends implement the same UI and feature set. They share:
 
 - **Bulma CSS framework** with SCSS for styling
 - **Font Awesome** icons
-- **State management**: Angular uses NgRx, React uses Redux + Saga, Vue uses Vuex, Svelte uses a custom store
+- **State management**: Angular uses NgRx, React uses Redux + Saga, Vue uses Pinia, Svelte uses a custom store
 - **Component structure**: Each app has reusable UI components (HeaderBar, NavBar, Modal, CardContent, ButtonFooter, etc.) and feature-specific views (Products, Discounts, Home)
 - **API proxy**: Configured to call `/api/*` which proxies to either Azure Functions or Fastify
 
@@ -186,12 +182,7 @@ Routes are registered via `fastify.register()` in `src/routes/index.js`, prefixe
 
 ## CI/CD
 
-Six Azure Static Web Apps workflows exist in `.github/workflows/`, each deploying a specific frontend on push to `main` and on pull requests. These workflows:
-
-- Trigger on `push` to `main` and `pull_request` events
-- Are scoped to specific frontend paths (e.g., `react-app/**`)
-- Use `Azure/static-web-apps-deploy@v1` action
-- Deploy to separate Azure Static Web Apps instances
+`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. It builds each app and runs the browser tests against all four. Nothing deploys automatically.
 
 ---
 
@@ -236,10 +227,11 @@ Six Azure Static Web Apps workflows exist in `.github/workflows/`, each deployin
 
 ## Common Pitfalls
 
-- **Each frontend is independent** — there is no root `package.json` or workspace config. You must `cd` into each app and run `npm install` separately.
+- **Each frontend is independent** — there is no npm workspace. `npm run install:all` at the root installs them all.
 - **Both APIs use in-memory data** — data resets on every restart. Do not assume persistence.
 - **SWA CLI must be installed globally** — `npm install -g @azure/static-web-apps-cli`
 - **Azure Functions Core Tools required** — for the `api/` project, install `azure-functions-core-tools@4`
-- **Frontends use different ports**: Angular (4200), React (3000), Svelte (5001), Vue (8080), Fastify (3000). Watch for port conflicts when running React and Fastify simultaneously.
+- **Frontends use different ports**: Angular (4200), React (3000), Svelte (5001), Vue (8080), Fastify (3000 on its own). The `start-*-fastify` scripts run Fastify on 7071, where every app's dev server sends `/api`.
 - **TypeScript is used only in Angular and Svelte** — React and Vue apps are plain JavaScript.
+- **Svelte routes nest their page** — write `<Route path="/x"><Page /></Route>`. The `component` prop of `svelte-routing` renders nothing with Svelte 5.
 - **Angular uses the older TSLint** — not ESLint. When modifying the Angular app, respect `tslint.json`.
