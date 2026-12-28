@@ -4,6 +4,7 @@
   "description": "[![AI Ready](https://img.shields.io/badge/AI--Ready-yes-brightgreen?style=flat)](https://github.com/johnpapa/ai-ready)",
   "main": "index.js",
   "scripts": {
+    "install:all": "npm ci && npm ci --prefix angular-app && npm ci --prefix react-app && npm ci --prefix svelte-app && npm ci --prefix vue-app && npm ci --prefix fastify-api-server",
     "test:e2e": "npx playwright test",
     "test:e2e:angular": "npx playwright test --project=angular",
     "test:e2e:react": "npx playwright test --project=react",
@@ -22,6 +23,7 @@
   },
   "homepage": "https://github.com/johnpapa/shopathome#readme",
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.59.1"
   }
 }

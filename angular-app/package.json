@@ -7,10 +7,10 @@
     "build": "ng build --configuration production",
     "test": "ng test",
     "lint": "ng lint",
-    "fastify-dev": "npm --prefix ../fastify-api-server start",
-    "start-angular-fastify": "concurrently \"npm run fastify-dev\" \"VITE_API=http://0.0.0.0:3000/api npm run dev\"",
+    "fastify-dev": "PORT=7071 npm --prefix ../fastify-api-server start",
+    "start-angular-fastify": "concurrently \"npm run fastify-dev\" \"npm run start\"",
     "start-angular-func-swa": "npx @azure/static-web-apps-cli@latest start http://localhost:4200 --api-location ../api --run \"npm run start\"",
-    "start-angular-fastify-swa": "concurrently \"npm run fastify-dev\" \"npx @azure/static-web-apps-cli@latest start http://0.0.0.0:4200 --api-devserver-url http://0.0.0.0:3000 --host=0.0.0.0 --run 'VITE_API=/api npm run start -- --host 0.0.0.0'\""
+    "start-angular-fastify-swa": "concurrently \"npm run fastify-dev\" \"npx @azure/static-web-apps-cli@latest start http://0.0.0.0:4200 --api-devserver-url http://0.0.0.0:7071 --host=0.0.0.0 --run 'VITE_API=/api npm run start -- --host 0.0.0.0'\""
   },
   "private": true,
   "engines": {
@@ -33,9 +33,9 @@
     "@ngrx/store-devtools": "^21.1.0",
     "bulma": "^0.9.2",
     "font-awesome": "^4.7.0",
-    "rxjs": "~7.5.0",
+    "rxjs": "~7.8.2",
     "tslib": "^2.3.0",
-    "zone.js": "~0.15.1"
+    "zone.js": "~0.16.1"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^21.2.9",
@@ -44,9 +44,10 @@
     "@angular/language-service": "^21.2.11",
     "@types/jasmine": "~3.10.0",
     "@types/node": "^16.0.0",
+    "concurrently": "^9.2.1",
     "jasmine-core": "~4.0.0",
     "karma": "~6.3.0",
-    "karma-chrome-launcher": "~3.1.0",
+    "karma-chrome-launcher": "~3.2.0",
     "karma-coverage": "~2.1.0",
     "karma-jasmine": "~4.0.0",
     "karma-jasmine-html-reporter": "~1.7.0",
