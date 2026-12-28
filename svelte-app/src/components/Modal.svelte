@@ -9,7 +9,7 @@
   let { message = '', isOpen = false, onno, onyes }: Props = $props();
 </script>
 
-<div id="modal" class="modal" class:is-active={isOpen}>
+<div id="modal" class={['modal', { 'is-active': isOpen }]}>
   <div class="modal-background"></div>
   <div class="modal-card">
     <header class="modal-card-head">

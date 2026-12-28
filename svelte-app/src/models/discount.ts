@@ -1,6 +1,6 @@
 export class Discount {
-  id: number;
-  store: string;
-  percentage: number;
-  code: string;
+  id!: number;
+  store!: string;
+  percentage!: number;
+  code!: string;
 }
