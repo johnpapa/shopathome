@@ -13,7 +13,9 @@ This repository contains apps that can be used as a starting point for some MS L
 
 Try all four at **[johnpapa.github.io/shopathome](https://johnpapa.github.io/shopathome/)**: [Angular](https://johnpapa.github.io/shopathome/angular/), [React](https://johnpapa.github.io/shopathome/react/), [Svelte](https://johnpapa.github.io/shopathome/svelte/) and [Vue](https://johnpapa.github.io/shopathome/vue/).
 
-They run on GitHub Pages with sample data in your browser. There is no API or sign-in, and your list resets when you close the tab.
+To compare them, open [all four together](https://johnpapa.github.io/shopathome/all/). They share one list, so a change in one app shows in the others.
+
+The demos run on GitHub Pages with sample data in your browser. There is no API or sign-in, and your list resets when you close the tab.
 
 ## Run Shop at Home locally
 

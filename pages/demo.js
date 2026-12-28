@@ -9,6 +9,8 @@ import products from '../fastify-api-server/src/shared/product-data.js';
 const SITE = __SITE_BASE__;
 const APPS = ['angular', 'react', 'svelte', 'vue'];
 const [app] = location.pathname.slice(SITE.length).split('/');
+// True on the page that shows all four apps, false when an app is open alone.
+const together = Boolean(window.frameElement?.matches('.demo-frame'));
 
 const storage = {
   get(key) {
@@ -35,15 +37,18 @@ if (wanted) {
 }
 
 // Keep the list for this tab, so it is the same in all four apps.
-try {
-  const saved = JSON.parse(storage.get('shopathome:products'));
-  if (Array.isArray(saved)) {
-    const list = products.getProducts();
-    list.splice(0, list.length, ...saved);
+function loadList() {
+  try {
+    const saved = JSON.parse(storage.get('shopathome:products'));
+    if (Array.isArray(saved)) {
+      const list = products.getProducts();
+      list.splice(0, list.length, ...saved);
+    }
+  } catch {
+    // Damaged data: keep the list as it is.
   }
-} catch {
-  // Damaged data: start with the sample list.
 }
+loadList();
 
 const json = (body, status = 200) => Response.json(body, { status });
 
@@ -54,6 +59,7 @@ async function answer(request) {
   const match = pathname.match(/\/api\/(products|discounts)(?:\/(\d+))?$/);
   if (!match) return undefined;
   if (match[1] === 'discounts') return json(discounts.getDiscounts());
+  loadList();
   if (request.method === 'GET') return json(products.getProducts());
 
   const id = Number(match[2]);
@@ -82,11 +88,49 @@ interceptor.on('request', async ({ request, controller }) => {
   if (response) controller.respondWith(response);
 });
 
+// When the apps are side by side, show a change made in another one by pressing
+// this app's own refresh button. That button closes an open form or question, so
+// wait until the person is done with it.
+if (together) {
+  let waiting;
+  const refresh = () => {
+    clearTimeout(waiting);
+    if (!/\/products(\/|$)/.test(location.pathname)) return; // The list loads when it opens.
+    if (document.querySelector('.edit-detail, .modal.is-active')) {
+      waiting = setTimeout(refresh, 300);
+      return;
+    }
+    // React's button also adds a step to the Back button. Leave that out.
+    const { pushState } = history;
+    history.pushState = history.replaceState;
+    document.querySelector('.refresh-button')?.click();
+    history.pushState = pushState;
+  };
+  addEventListener('storage', ({ key }) => {
+    if (key === 'shopathome:products') refresh();
+  });
+}
+
+// Side by side, each app has a quarter of the page. Fit the whole list in it.
+const COMPACT = `
+  .section.columns { padding: 1rem; }
+  @media (min-width: 769px) {
+    .content-container .column.is-8 { width: 100%; }
+    ul.list { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    ul.list .card { height: 100%; margin: 0; display: flex; flex-direction: column; }
+    ul.list .card-footer { margin-top: auto; }
+    ul.list .card-footer-item { padding: 6px; }
+    ul.list .card-content { padding: 10px 12px; }
+    ul.list .card-content .name { font-size: 20px; }
+    ul.list .card-content .description { font-size: 15px; }
+  }
+`;
+
 // A bar to switch between the four apps. Signing in needs Azure, so hide it.
 const style = document.createElement('style');
 style.textContent = `
   .menu.auth, .content-title-group > h2 + p + p { display: none; }
-  body { padding-bottom: 72px !important; }
+  ${together ? COMPACT : 'body { padding-bottom: 72px !important; }'}
   .demo-bar { position: fixed; inset: auto 0 0 0; z-index: 30; display: flex; flex-wrap: wrap;
     gap: 4px 16px; justify-content: center; padding: 10px 12px; background: #222; color: #fff;
     font: 14px/1.5 system-ui, sans-serif; }
@@ -96,6 +140,7 @@ style.textContent = `
 document.head.append(style);
 
 document.addEventListener('DOMContentLoaded', () => {
+  if (together) return;
   const bar = document.createElement('nav');
   bar.className = 'demo-bar';
   bar.setAttribute('aria-label', 'Demo');
@@ -117,5 +162,6 @@ document.addEventListener('DOMContentLoaded', () => {
       a.href = `${SITE}${name}/${known ? page : ''}`;
     });
   }
+  link('All four together', `${SITE}all/`);
   document.body.append(bar);
 });

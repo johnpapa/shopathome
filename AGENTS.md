@@ -231,6 +231,7 @@ Routes are registered via `fastify.register()` in `src/routes/index.js`, prefixe
 ## Common Pitfalls
 
 - **The live demo is not at the root of its site** — it runs under `/shopathome/<framework>/`. Use the router's own links and never write `href="/products"`. In Svelte, wrap paths in `appPath()`.
+- **All four apps also run side by side** — `pages/all/index.html` shows each one in a frame. `pages/demo.js` passes on list changes by pressing each app's `.refresh-button`, and waits while `.edit-detail` or `.modal.is-active` is on screen. Keep those class names, or update that file.
 - **The live demo has no API** — `pages/demo.js` answers `/api` calls in the browser. When you add an endpoint, add it there too.
 - **Each frontend is independent** — there is no npm workspace. `npm run install:all` at the root installs them all.
 - **Both APIs use in-memory data** — data resets on every restart. Do not assume persistence.
