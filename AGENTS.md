@@ -34,6 +34,7 @@ shopathome/
 │       ├── server.js     # Server entry point (port 3000)
 │       ├── routes/       # Route handlers (products, discounts)
 │       └── shared/       # Shared data layer (in-memory)
+├── pages/                # The live demo site: start page, sample data and build
 ├── e2e/                  # Playwright tests, run against all four apps
 ├── .devcontainer/        # Dev container config (Svelte + API)
 ├── .github/workflows/    # Build and browser tests
@@ -182,7 +183,9 @@ Routes are registered via `fastify.register()` in `src/routes/index.js`, prefixe
 
 ## CI/CD
 
-`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. It builds each app and runs the browser tests against all four. Nothing deploys automatically.
+`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. It builds each app and runs the browser tests against all four. It also builds the live demo site and tests it.
+
+`.github/workflows/pages.yml` publishes that site to GitHub Pages on every push to `main`.
 
 ---
 
@@ -227,6 +230,8 @@ Routes are registered via `fastify.register()` in `src/routes/index.js`, prefixe
 
 ## Common Pitfalls
 
+- **The live demo is not at the root of its site** — it runs under `/shopathome/<framework>/`. Use the router's own links and never write `href="/products"`. In Svelte, wrap paths in `appPath()`.
+- **The live demo has no API** — `pages/demo.js` answers `/api` calls in the browser. When you add an endpoint, add it there too.
 - **Each frontend is independent** — there is no npm workspace. `npm run install:all` at the root installs them all.
 - **Both APIs use in-memory data** — data resets on every restart. Do not assume persistence.
 - **SWA CLI must be installed globally** — `npm install -g @azure/static-web-apps-cli`

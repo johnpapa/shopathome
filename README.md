@@ -9,6 +9,12 @@ This repository contains apps that can be used as a starting point for some MS L
 - The frontend is built using 4 JavaScript frameworks (**Angular 21**, **React 19**, **Svelte 5**, **Vue 3.5**) and can be deployed to **Azure Static Web Apps**
 - The sample contains 2 APIs you can choose from: **Azure Functions** (v4 programming model) and a **Fastify 5** server that can be deployed to **Azure Container Apps**
 
+## Live demos
+
+Try all four at **[johnpapa.github.io/shopathome](https://johnpapa.github.io/shopathome/)**: [Angular](https://johnpapa.github.io/shopathome/angular/), [React](https://johnpapa.github.io/shopathome/react/), [Svelte](https://johnpapa.github.io/shopathome/svelte/) and [Vue](https://johnpapa.github.io/shopathome/vue/).
+
+They run on GitHub Pages with sample data in your browser. There is no API or sign-in, and your list resets when you close the tab.
+
 ## Run Shop at Home locally
 
 You need [Node.js](https://nodejs.org/) 22.12 or later and Git. You don't need Azure.
@@ -39,6 +45,15 @@ npm run test:e2e
 ```
 
 This starts the API and all four apps, then runs the same browser tests against each one.
+
+### Build the live demo site
+
+```bash
+npm run build:pages
+npm run start:pages
+```
+
+Then open <http://localhost:6060/shopathome/>. `npm run test:pages` runs the browser tests against it. Every push to `main` publishes the site.
 
 ### Run with the Azure tools
 

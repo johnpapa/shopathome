@@ -5,6 +5,7 @@
   import Products from './products/Products.svelte';
   import Discounts from './Discounts.svelte';
 
+  import { BASE } from './config';
   import { HeaderBar, NavBar, PageNotFound, Redirect } from './components';
 
   let { url = '' }: { url?: string } = $props();
@@ -12,7 +13,7 @@
 
 <HeaderBar />
 <div class="section columns">
-  <Router {url}>
+  <Router {url} basepath={BASE}>
     <NavBar />
     <main class="column">
       <div>

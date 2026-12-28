@@ -1,5 +1,6 @@
 <script lang="ts">
   import { Link } from 'svelte-routing';
+  import { appPath } from './config';
 </script>
 
 <div class="content-container">
@@ -13,10 +14,10 @@
     <br />
     <div class="button-group">
       <button class="button" aria-label="My List" tabindex="0">
-        <Link to="/products"><i class="fas fa-clipboard-list"></i> My List</Link>
+        <Link to={appPath('/products')}><i class="fas fa-clipboard-list"></i> My List</Link>
       </button>
       <button class="button" aria-label="My Discounts">
-        <Link to="/discounts">
+        <Link to={appPath('/discounts')}>
           <i class="fas fa-money-bill-alt"></i>
           My Discounts
         </Link>

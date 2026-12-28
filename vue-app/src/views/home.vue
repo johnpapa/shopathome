@@ -10,16 +10,16 @@
       <br />
       <div class="button-group">
         <button class="button" type="button" aria-label="My List" tabindex="0">
-          <a href="/products">
+          <router-link to="/products">
             <i class="fas fa-clipboard-list"></i>
             My List
-          </a>
+          </router-link>
         </button>
         <button class="button" type="button" aria-label="My Discounts">
-          <a href="/discounts">
+          <router-link to="/discounts">
             <i class="fas fa-money-bill-alt"></i>
             My Discounts
-          </a>
+          </router-link>
         </button>
         <button class="button" type="button" aria-label="My Discounts">
           <a

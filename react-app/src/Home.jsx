@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 const Home = () => (
   <div className="content-container">
     <div className="content-title-group">
@@ -10,16 +12,16 @@ const Home = () => (
       <br />
       <div className="button-group">
         <button className="button" aria-label="My List" tabIndex="0">
-          <a href="/products">
+          <Link to="/products">
             <i className="fas fa-clipboard-list"></i>
             My List
-          </a>
+          </Link>
         </button>
         <button className="button" aria-label="My Discounts">
-          <a href="/discounts">
+          <Link to="/discounts">
             <i className="fas fa-money-bill-alt"></i>
             My Discounts
-          </a>
+          </Link>
         </button>
         <button className="button" aria-label="My Discounts">
           <a

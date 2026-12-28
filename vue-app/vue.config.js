@@ -1,4 +1,5 @@
 module.exports = {
+  publicPath: process.env.BASE_PATH || '/',
   configureWebpack: {
     devtool: 'source-map',
   },
