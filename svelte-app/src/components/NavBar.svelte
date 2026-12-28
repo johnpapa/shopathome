@@ -5,7 +5,7 @@
   import AuthLogout from './AuthLogout.svelte';
 
   // const { activeRoute } = getContext(ROUTER);
-  let userInfo: any = undefined;
+  let userInfo: any = $state(undefined);
   const providers: string[] = ['github', 'Microsoft Entra ID'];
 
   onMount(async () => (userInfo = await getUserInfo()));

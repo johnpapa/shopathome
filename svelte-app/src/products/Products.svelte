@@ -25,7 +25,7 @@
   onMount(async () => await getProducts());
 
   function enableAddMode() {
-    selectedProduct = null;
+    selectedProduct = new Product();
   }
 
   function askToDelete(product: Product) {

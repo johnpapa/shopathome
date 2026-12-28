@@ -1,6 +1,6 @@
 # Static Web App with Svelte
 
-This project was created to help represent a fundamental app written with Svelte. The Shop at Home theme is used throughout the app. View it live at <https://www.shopathome.dev>.
+This project was created to help represent a fundamental app written with Svelte. The Shop at Home theme is used throughout the app.
 
 ## Learn how
 
@@ -23,6 +23,16 @@ Learn how to [Publish an Angular, React, Svelte, or Vue JavaScript app and API w
 
    ```bash
    npm install
+   ```
+
+## Getting Started - Running with the Fastify API
+
+No Azure tools needed. Run `npm install` in `../fastify-api-server` first.
+
+1. Run the app
+
+   ```bash
+   npm run start-svelte-fastify
    ```
 
 ## Getting Started - Running with Static Web Apps and Serverless Functions API

@@ -19,10 +19,12 @@
         <Route path="/">
           <Redirect path="/home" />
         </Route>
-        <Route path="/home" component={Home} />
-        <Route path="/products" component={Products} />
-        <Route path="/discounts" component={Discounts} />
-        <Route path="**" component={PageNotFound} />
+        <!-- Nest the page inside each Route. svelte-routing's `component` prop
+             calls a Svelte 5 component as a plain function, which renders nothing. -->
+        <Route path="/home"><Home /></Route>
+        <Route path="/products"><Products /></Route>
+        <Route path="/discounts"><Discounts /></Route>
+        <Route><PageNotFound /></Route>
       </div>
     </main>
   </Router>

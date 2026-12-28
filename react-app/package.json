@@ -8,10 +8,10 @@
     "build": "vite build",
     "preview": "vite preview",
     "format": "prettier --write \"src/**/*.{js,jsx}\"",
-    "fastify-dev": "npm --prefix ../fastify-api-server start",
-    "start-react-fastify": "concurrently \"npm run fastify-dev\" \"VITE_API=http://0.0.0.0:3000/api npm run dev\"",
+    "fastify-dev": "PORT=7071 npm --prefix ../fastify-api-server start",
+    "start-react-fastify": "concurrently \"npm run fastify-dev\" \"npm run start\"",
     "start-react-func-swa": "npx @azure/static-web-apps-cli@latest start http://localhost:3000 --api-location ../api --run \"npm run start\"",
-    "start-react-fastify-swa": "concurrently \"npm run fastify-dev\" \"npx @azure/static-web-apps-cli@latest start http://0.0.0.0:3000 --api-devserver-url http://0.0.0.0:3000 --host=0.0.0.0 --run 'VITE_API=/api npm run start -- --host 0.0.0.0'\""
+    "start-react-fastify-swa": "concurrently \"npm run fastify-dev\" \"npx @azure/static-web-apps-cli@latest start http://0.0.0.0:3000 --api-devserver-url http://0.0.0.0:7071 --host=0.0.0.0 --run 'VITE_API=/api npm run start -- --host 0.0.0.0'\""
   },
   "engines": {
     "node": ">=20.0.0"
@@ -29,6 +29,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.0.1",
+    "concurrently": "^9.2.1",
     "prettier": "^3.8.3",
     "sass": "^1.99.0",
     "vite": "^8.0.10"

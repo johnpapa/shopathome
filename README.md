@@ -2,19 +2,48 @@
 
 [![AI Ready](https://img.shields.io/badge/AI--Ready-yes-brightgreen?style=flat)](https://github.com/johnpapa/ai-ready)
 
-The [Shop at Home app](https://www.shopathome.dev) allows customers to securely add, edit, view, and remove items such as food and household needs from their list.
+Shop at Home allows customers to securely add, edit, view, and remove items such as food and household needs from their list.
 
 This repository contains apps that can be used as a starting point for some MS Learn Modules. Because everyone has their own preference for JavaScript frameworks, you can choose which one best suits your needs.
 
-- The frontend is built using 4 JavaScript frameworks (**Angular 21**, **React 19**, **Svelte 5**, **Vue 3.5**) and is deployed to **Azure Static Web Apps**
-- The sample contains 2 APIs you can choose from: **Azure Functions** (v4 programming model) and a **Fastify 5** server deployed to **Azure Container Apps**
+- The frontend is built using 4 JavaScript frameworks (**Angular 21**, **React 19**, **Svelte 5**, **Vue 3.5**) and can be deployed to **Azure Static Web Apps**
+- The sample contains 2 APIs you can choose from: **Azure Functions** (v4 programming model) and a **Fastify 5** server that can be deployed to **Azure Container Apps**
 
 ## Run Shop at Home locally
 
-### Prerequisites
+You need [Node.js](https://nodejs.org/) 22.12 or later and Git. You don't need Azure.
 
-- A GitHub account
-- [Node.js and Git](https://nodejs.org/)
+```bash
+git clone https://github.com/johnpapa/shopathome
+cd shopathome
+npm run install:all
+cd svelte-app && npm run start-svelte-fastify
+```
+
+That starts one app with the Fastify API. Each app has its own command:
+
+| Folder          | Command                         | Open                    |
+| --------------- | ------------------------------- | ----------------------- |
+| **angular-app** | `npm run start-angular-fastify` | <http://localhost:4200> |
+| **react-app**   | `npm run start-react-fastify`   | <http://localhost:3000> |
+| **svelte-app**  | `npm run start-svelte-fastify`  | <http://localhost:5001> |
+| **vue-app**     | `npm run start-vue-fastify`     | <http://localhost:8080> |
+
+These commands set the API's port in a way that needs macOS, Linux or WSL. The list resets when the API restarts, and the login links only work on Azure or through the SWA CLI.
+
+### Test all four apps
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+This starts the API and all four apps, then runs the same browser tests against each one.
+
+### Run with the Azure tools
+
+To run with Azure Functions or the login links, you also need:
+
 - [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-0000-jopapa) installed
 - The [SWA CLI](https://www.npmjs.com/package/@azure/static-web-apps-cli) installed
 - The [Static Web Apps extension](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-azurestaticwebapps&WT.mc_id=shopathome-github-jopapa&WT.mc_id=academic-0000-jopapa) installed
@@ -22,14 +51,14 @@ This repository contains apps that can be used as a starting point for some MS L
 
 See instructions to install, setup and run the application locally in the **README.md** file located at the root of the respective folders.
 
-| Folder          | Description                                                                          | Live Demo                                                |
-| --------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------- |
-| **angular-app** | [Angular 21 app](https://github.com/johnpapa/shopathome/blob/main/angular-app)       | [angular.shopathome.dev](https://angular.shopathome.dev) |
-| **react-app**   | [React 19 app](https://github.com/johnpapa/shopathome/blob/main/react-app)           | [react.shopathome.dev](https://react.shopathome.dev)     |
-| **svelte-app**  | [Svelte 5 app](https://github.com/johnpapa/shopathome/blob/main/svelte-app)          | [svelte.shopathome.dev](https://svelte.shopathome.dev)   |
-| **vue-app**     | [Vue 3.5 app](https://github.com/johnpapa/shopathome/blob/main/vue-app)              | [vue.shopathome.dev](https://vue.shopathome.dev)         |
-| **api**         | [Azure Functions API (v4)](https://github.com/johnpapa/shopathome/blob/main/api)     | protected                                                |
-| **fastify-api-server** | [Fastify 5 API](https://github.com/johnpapa/shopathome/blob/main/fastify-api-server) | protected                                         |
+| Folder                 | Description              |
+| ---------------------- | ------------------------ |
+| **angular-app**        | Angular 21 app           |
+| **react-app**          | React 19 app             |
+| **svelte-app**         | Svelte 5 app             |
+| **vue-app**            | Vue 3.5 app              |
+| **api**                | Azure Functions API (v4) |
+| **fastify-api-server** | Fastify 5 API            |
 
 ## Deploy to Azure using Azure Static Web Apps (Azure Functions API)
 [![Deploy to Azure button](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/?feature.customportal=false&WT.mc_id=academic-0000-jopapa#create/Microsoft.StaticApp)

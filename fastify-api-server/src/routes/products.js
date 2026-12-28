@@ -23,6 +23,7 @@ async function routes(fastify, options) {
     };
 
     const newProduct = data.addProduct(product);
+    reply.code(201);
     return newProduct;
   });
 

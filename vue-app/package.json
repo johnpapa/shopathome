@@ -5,10 +5,10 @@
   "scripts": {
     "serve": "vue-cli-service serve --port 8080",
     "build": "vue-cli-service build",
-    "fastify-dev": "npm --prefix ../fastify-api-server start",
-    "start-vue-fastify": "concurrently \"npm run fastify-dev\" \"VITE_API=http://0.0.0.0:3000/api npm run serve\"",
+    "fastify-dev": "PORT=7071 npm --prefix ../fastify-api-server start",
+    "start-vue-fastify": "concurrently \"npm run fastify-dev\" \"npm run serve\"",
     "start-vue-func-swa": "npx @azure/static-web-apps-cli@latest start http://localhost:8080 --api-location ../api --run \"npm run serve\"",
-    "start-vue-fastify-swa": "concurrently \"npm run fastify-dev\" \"npx @azure/static-web-apps-cli@latest start http://0.0.0.0:8080 --api-devserver-url http://0.0.0.0:3000 --host=0.0.0.0 --run 'VITE_API=/api npm run serve -- --host 0.0.0.0'\""
+    "start-vue-fastify-swa": "concurrently \"npm run fastify-dev\" \"npx @azure/static-web-apps-cli@latest start http://0.0.0.0:8080 --api-devserver-url http://0.0.0.0:7071 --host=0.0.0.0 --run 'VITE_API=/api npm run serve -- --host 0.0.0.0'\""
   },
   "engines": {
     "node": ">=20.0.0"
@@ -37,7 +37,7 @@
     "@vue/eslint-config-airbnb": "^8.0.0",
     "@vue/eslint-config-prettier": "^8.0.0",
     "babel-eslint": "^10.1.0",
-    "concurrently": "^8.2.2",
+    "concurrently": "^9.2.1",
     "eslint": "^8.6.0",
     "eslint-plugin-import": "^2.29.1",
     "eslint-plugin-prettier": "^5.1.3",

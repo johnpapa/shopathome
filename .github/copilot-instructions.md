@@ -38,7 +38,7 @@
 ### Vue (vue-app)
 
 - Single-File Components (`.vue`) with `<template>`, `<script>`, `<style>` sections.
-- State management via Vuex (`src/store/`).
+- State management via Pinia (`src/store/`).
 - Routing via Vue Router (`src/router.js`).
 - Follow Vue ESLint + Airbnb + Prettier rules (`.eslintrc.js`).
 - Component filenames use kebab-case.
@@ -61,10 +61,9 @@
 
 ## Test Conventions
 
-- **Angular**: Karma + Jasmine. Test files: `*.spec.ts` co-located with source. Run: `cd angular-app && npm test`.
-- **React**: Jest via react-scripts. Test files: `*.test.js` co-located with source. Run: `cd react-app && npm test`.
-- **Svelte / Vue / APIs**: No test setup currently exists.
-- When adding new components or features, add corresponding tests in apps that have test infrastructure (Angular, React).
+- **All apps**: Playwright tests in `e2e/` run against all four apps. Run: `npm run install:all`, then `npm run test:e2e`.
+- There are no unit tests.
+- When adding a feature, add it to all four apps and add a test in `e2e/`.
 - Test names should describe the behavior, not the implementation.
 
 ---
@@ -96,7 +95,7 @@
 | **New shared data function** | `api/shared/product-data.js` AND `fastify-api-server/src/shared/product-data.js` (keep in sync) |
 | **New UI component added** | Create in all four frontend apps (`angular-app/src/app/`, `react-app/src/components/`, `svelte-app/src/components/`, `vue-app/src/components/`) |
 | **Styling changes** | `src/styles.scss` in the affected app(s). If changing shared look-and-feel, update all four apps. |
-| **New frontend app added** | Root `README.md` table, `AGENTS.md` repository structure and tech stack, add Azure SWA workflow in `.github/workflows/` |
+| **New frontend app added** | Root `README.md` table, `AGENTS.md` repository structure and tech stack, add it to `playwright.config.ts` and `.github/workflows/ci.yml` |
 | **Node.js version updated** | `engines.node` in all 6 `package.json` files, `.devcontainer/devcontainer.json`, `.github/copilot-setup-steps.yml`, CI workflows |
 | **New dependency added** | `package.json` in the specific app, re-run `npm install` to update `package-lock.json` |
 | **Build or tooling changed** | Relevant `package.json` scripts, `.github/workflows/*.yml`, `.github/copilot-setup-steps.yml`, `AGENTS.md` build section |

@@ -20,10 +20,7 @@ const getProducts = (products: Product[]) => {
 };
 
 const addProduct = (product: Product) => {
-  state.products.update((old: Product[]) => {
-    old.unshift(product);
-    return old;
-  });
+  state.products.update((old: Product[]) => [product, ...old]);
 };
 
 const deleteProduct = (product: Product) => {

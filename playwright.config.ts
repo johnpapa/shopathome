@@ -1,29 +1,44 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const reuseExistingServer = !process.env.CI;
+
+const apps = [
+  { name: 'angular', port: 4200, command: 'npx ng serve --proxy-config proxy.conf.json' },
+  { name: 'react', port: 3000, command: 'npm start' },
+  { name: 'svelte', port: 5001, command: 'npm run dev' },
+  { name: 'vue', port: 8080, command: 'npm run serve' },
+];
+
 export default defineConfig({
   testDir: './e2e',
   timeout: 30_000,
-  retries: 1,
+  fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 1 : 0,
+  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: {
     headless: true,
     screenshot: 'only-on-failure',
   },
-  projects: [
+  // The Fastify API runs on 7071, where every app's dev server sends /api.
+  webServer: [
     {
-      name: 'angular',
-      use: { ...devices['Desktop Chrome'], baseURL: 'http://localhost:4200' },
+      command: 'npm start',
+      cwd: './fastify-api-server',
+      env: { PORT: '7071' },
+      url: 'http://localhost:7071/api/products',
+      reuseExistingServer,
     },
-    {
-      name: 'react',
-      use: { ...devices['Desktop Chrome'], baseURL: 'http://localhost:3000' },
-    },
-    {
-      name: 'svelte',
-      use: { ...devices['Desktop Chrome'], baseURL: 'http://localhost:5001' },
-    },
-    {
-      name: 'vue',
-      use: { ...devices['Desktop Chrome'], baseURL: 'http://localhost:8080' },
-    },
+    ...apps.map(({ name, port, command }) => ({
+      command,
+      cwd: `./${name}-app`,
+      url: `http://localhost:${port}`,
+      timeout: 120_000,
+      reuseExistingServer,
+    })),
   ],
+  projects: apps.map(({ name, port }) => ({
+    name,
+    use: { ...devices['Desktop Chrome'], baseURL: `http://localhost:${port}` },
+  })),
 });

@@ -10,7 +10,7 @@
   }
 
   let { product, onunselect, onsave }: Props = $props();
-  let editingProduct = $state({ ...product });
+  let editingProduct: Partial<Product> = $state({});
 
   onMount(() => watchProduct());
 
@@ -19,7 +19,7 @@
   }
 
   function saveProduct() {
-    onsave?.(editingProduct as Product);
+    onsave?.($state.snapshot(editingProduct) as Product);
     clear();
   }
 
@@ -95,10 +95,10 @@
   </div>
 
   <footer class="card-footer">
-    <ButtonFooter {...cancelOptions} item={editingProduct} onclicked={clear} />
+    <ButtonFooter {...cancelOptions} item={$state.snapshot(editingProduct)} onclicked={clear} />
     <ButtonFooter
       {...saveOptions}
-      item={editingProduct}
+      item={$state.snapshot(editingProduct)}
       onclicked={saveProduct} />
   </footer>
 </div>
