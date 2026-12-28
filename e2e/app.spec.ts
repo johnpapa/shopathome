@@ -63,14 +63,20 @@ test('can add, edit and delete an item', async ({ page }) => {
   await expect(card(page, name)).toHaveCount(0);
 
   await card(page, newName).getByRole('button', { name: 'Delete' }).click();
-  // Some apps remove the card before the API answers, so wait for the answer.
-  // The Pages demo answers in the browser, so nothing reaches the network.
+  // Some apps remove the card before the API answers, so wait for the delete to
+  // finish. The Pages demo has no network call to wait for: it saves in the tab.
   const inBrowser = page.url().includes('/shopathome/');
   const deleted = inBrowser
     ? undefined
     : page.waitForResponse((r) => r.request().method() === 'DELETE');
   await page.getByRole('button', { name: 'Yes' }).click();
-  if (deleted) expect((await deleted).ok()).toBe(true);
+  if (deleted) {
+    expect((await deleted).ok()).toBe(true);
+  } else {
+    await expect
+      .poll(() => page.evaluate(() => sessionStorage.getItem('shopathome:products')))
+      .not.toContain(newName);
+  }
   await expect(card(page, newName)).toHaveCount(0);
 
   // The API has the change too, not only the page.
