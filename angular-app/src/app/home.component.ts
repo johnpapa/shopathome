@@ -15,13 +15,13 @@ import { Component } from '@angular/core';
 
         <div class="button-group">
           <button class="button" aria-label="My List" tabindex="0">
-            <a href="/products">
+            <a routerLink="/products">
               <i class="fas fa-clipboard-list"></i>
               My List
             </a>
           </button>
           <button class="button" aria-label="My Discounts">
-            <a href="/discounts">
+            <a routerLink="/discounts">
               <i class="fas fa-money-bill-alt"></i>
               My Discounts
             </a>

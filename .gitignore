@@ -356,3 +356,6 @@ local.settings.json
 # Playwright
 test-results/
 playwright-report/
+
+# GitHub Pages build
+pages/dist/

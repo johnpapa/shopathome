@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shop at Home: one app, four frameworks</title>
+    <meta name="description" content="The same shopping list app built with Angular, React, Svelte and Vue." />
+    <style>
+      :root { color-scheme: light dark; --bg: #fff; --text: #222; --soft: #595959; --card: #f7f7f7; --line: #ddd; }
+      @media (prefers-color-scheme: dark) {
+        :root { --bg: #1b1b1b; --text: #f2f2f2; --soft: #b8b8b8; --card: #262626; --line: #444; }
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--text); font: 18px/1.55 system-ui, sans-serif; }
+      main { max-width: 54rem; margin: 0 auto; padding: 4rem 1.5rem; }
+      h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; margin: 0 0 1rem; }
+      p { margin: 0 0 1rem; max-width: 40rem; }
+      a { color: inherit; }
+      ul { list-style: none; margin: 2.5rem 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+      li a { display: block; padding: 1.5rem 1.25rem; background: var(--card); border: 1px solid var(--line);
+        border-top: 6px solid var(--brand); border-radius: 6px; text-decoration: none; }
+      li a:hover, li a:focus-visible { border-color: var(--brand); }
+      li strong { display: block; font-size: 1.5rem; line-height: 1.2; }
+      li span, .note { color: var(--soft); font-size: 1rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Shop at Home</h1>
+      <p>One shopping list app, built four times. Open any version, then switch to another from the bar at the bottom. Your list comes with you.</p>
+      <ul>
+        <li style="--brand: #b52e31"><a href="angular/"><strong>Angular</strong><span>TypeScript, NgRx</span></a></li>
+        <li style="--brand: #00b3e6"><a href="react/"><strong>React</strong><span>JavaScript, Redux</span></a></li>
+        <li style="--brand: #ff3e00"><a href="svelte/"><strong>Svelte</strong><span>TypeScript, stores</span></a></li>
+        <li style="--brand: #42b883"><a href="vue/"><strong>Vue</strong><span>JavaScript, Pinia</span></a></li>
+      </ul>
+      <p class="note">These demos use sample data in your browser. Closing the tab resets it. To run them with the real API, see the <a href="https://github.com/johnpapa/shopathome">code on GitHub</a>.</p>
+    </main>
+  </body>
+</html>

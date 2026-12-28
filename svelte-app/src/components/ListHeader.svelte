@@ -1,5 +1,6 @@
 <script lang="ts">
   import { Link } from 'svelte-routing';
+  import { appPath } from '../config';
 
   interface Props {
     title?: string;
@@ -13,7 +14,7 @@
 </script>
 
 <div class="content-title-group">
-  <Link to={routePath}>
+  <Link to={routePath && appPath(routePath)}>
     <h2 class="title">{title}</h2>
   </Link>
   {#if showAdd}

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { Link } from 'svelte-routing';
+  import { appPath } from '../config';
   import AuthLogin from './AuthLogin.svelte';
   import AuthLogout from './AuthLogout.svelte';
 
@@ -46,9 +47,9 @@
   <nav class="menu">
     <p class="menu-label">Menu</p>
     <ul class="menu-list">
-      <Link to="/home" {getProps}>Home</Link>
-      <Link to="/products" {getProps}>My List</Link>
-      <Link to="/discounts" {getProps}>My Discounts</Link>
+      <Link to={appPath('/home')} {getProps}>Home</Link>
+      <Link to={appPath('/products')} {getProps}>My List</Link>
+      <Link to={appPath('/discounts')} {getProps}>My Discounts</Link>
     </ul>
   </nav>
   <nav class="menu auth">

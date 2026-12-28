@@ -12,7 +12,7 @@ import { Component } from '@angular/core';
       >
         <i class="fab js-logo fa-angular fa-2x" aria-hidden="true"></i>
       </a>
-      <a class="navbar-item nav-home" router-link="/">
+      <a class="navbar-item nav-home" routerLink="/">
         <span class="brand-first">SHOP</span>
         <span class="brand-second">AT</span>
         <span class="brand-third">HOME</span>

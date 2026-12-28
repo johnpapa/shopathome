@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found - Shop at Home</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { font: 18px/1.6 system-ui, sans-serif; margin: 15vh auto; max-width: 32rem; padding: 0 1.5rem; }
+    </style>
+    <script>
+      // GitHub Pages has no file for an app's inner pages. Open the app, which
+      // then shows the page that was asked for.
+      const site = '__SITE_BASE__';
+      const app = location.pathname.slice(site.length).split('/')[0];
+      if (['angular', 'react', 'svelte', 'vue'].includes(app)) {
+        try {
+          sessionStorage.setItem('shopathome:path', location.pathname + location.search + location.hash);
+        } catch {}
+        location.replace(site + app + '/');
+      }
+    </script>
+  </head>
+  <body>
+    <h1>Page not found</h1>
+    <p><a href="__SITE_BASE__">Go to the Shop at Home demos</a></p>
+  </body>
+</html>

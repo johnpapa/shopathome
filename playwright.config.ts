@@ -11,6 +11,7 @@ const apps = [
 
 export default defineConfig({
   testDir: './e2e',
+  testIgnore: 'pages.spec.ts',
   timeout: 30_000,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,

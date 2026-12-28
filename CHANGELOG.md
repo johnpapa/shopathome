@@ -8,6 +8,7 @@ All notable changes to this project will be documented in this file.
 
 - **AI-Ready configuration** — AGENTS.md, copilot-instructions.md, copilot-setup-steps.yml, issue templates, PR template, dependabot, and AI-Ready badge
 - **Playwright E2E tests** — one suite that runs against all 4 frontend apps, with accessibility and phone-size checks. Thanks to [@zynp-KC](https://github.com/zynp-KC) for the ideas in #310
+- **Live demos** — all four apps on [GitHub Pages](https://johnpapa.github.io/shopathome/), with sample data in the browser
 - **CI** — builds each app and runs the browser tests on every pull request
 - **`npm run install:all`** — installs every app and the Fastify API from the root
 
@@ -29,8 +30,9 @@ All notable changes to this project will be documented in this file.
 - **Svelte** — pages were blank after the Svelte 5 upgrade, the add button did nothing, and the login state never updated
 - **React, Svelte and Vue** — adding an item failed with the Fastify API, which answered 200 instead of 201
 - **Angular and React** — `start-*-fastify` scripts did not run
+- **Angular, React and Vue** — home page buttons reloaded the whole app, and Angular's header link did nothing
 
 ### Removed
 
 - **Azure deploy workflows** — the sites they deployed to are gone
-- **Live demo links** — the sites are down
+- **Azure live demo links** — the sites are down
