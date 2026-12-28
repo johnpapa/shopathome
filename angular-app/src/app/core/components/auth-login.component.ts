@@ -1,9 +1,10 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-    selector: 'app-auth-login',
-    template: ` <div class="auth-link" (click)="goAuth()">{{ provider }}</div> `,
-    standalone: false
+  selector: 'app-auth-login',
+  template: ` <div class="auth-link" (click)="goAuth()">{{ provider }}</div> `,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class AuthLoginComponent {
   @Input() provider = '';

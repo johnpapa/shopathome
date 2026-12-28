@@ -12,7 +12,8 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
-        silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'if-function'],
+        // Bulma still uses this older Sass syntax.
+        silenceDeprecations: ['if-function'],
       },
     },
   },

@@ -30,6 +30,10 @@ module.exports = {
     'vue/multi-word-component-names':'off',
     'no-restricted-exports': 'off',
   },
+  settings: {
+    // ESLint's import plugin can't read Pinia's package exports.
+    'import/core-modules': ['pinia'],
+  },
   parserOptions: {
     parser: '@babel/eslint-parser',
   },

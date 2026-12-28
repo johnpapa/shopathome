@@ -14,7 +14,13 @@ $shade-light: #fafafa;
 $light-gray: #777;
 $hover-gray: #eee;
 
-@import 'bulma/bulma.sass';
+@use 'bulma/sass' with (
+  $primary: $primary,
+  $link: $link,
+  $info: $info
+);
+@use 'bulma/sass/utilities/mixins' as *;
+@use 'bulma/sass/utilities/initial-variables' as *;
 
 .content-title-group {
   .button-group {
@@ -133,6 +139,7 @@ header {
     }
   }
   .navbar-item.nav-home {
+    gap: 0;
     border: 3px solid transparent;
     border-radius: 0%;
     &:hover {
@@ -185,6 +192,7 @@ header {
   }
   button.button {
     border: 0;
+    box-shadow: none;
     color: $light-gray;
     &:hover {
       color: $link;
@@ -236,6 +244,9 @@ p.card-header-title {
 .modal-card-foot button {
   display: inline-block;
   width: 80px;
+  &.is-primary {
+    color: #fff;
+  }
 }
 
 .modal-card-head,
